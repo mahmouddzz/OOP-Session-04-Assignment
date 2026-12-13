@@ -32,6 +32,103 @@
             #endregion
 
 
+            #region Practical
+            //  Create StandardShipment
+            StandardShipment standard = new StandardShipment("SH001")
+            {
+                Description = "Standard Package",
+                Weight = 5,
+                Destination = new DeliveryAddress("Cairo", "Nasr City", 10)
+            };
+
+            standard.UpdateDeliveryFee(50);
+
+            //  Create ExpressShipment
+            ExpressShipment express = new ExpressShipment("SH002")
+            {
+                Description = "Express Package",
+                Weight = 3,
+                ExtraFee = 30,
+                Destination = new DeliveryAddress("Alexandria", "Miami", 15)
+            };
+
+            express.UpdateDeliveryFee(70);
+
+            // Create InternationalShipment
+            InternationalShipment international =
+                new InternationalShipment("SH003")
+                {
+                    Description = "International Package",
+                    Weight = 8,
+                    DestinationCountry = "USA",
+                    CustomsFee = 100,
+                    Destination = new DeliveryAddress("Cairo", "Maadi", 20)
+                };
+
+            international.UpdateDeliveryFee(120);
+
+            // Create DeliveryCenter
+            DeliveryCenter center = new DeliveryCenter("Cairo Center");
+
+            //  Add all shipments
+            center.AddShipment(standard);
+            center.AddShipment(express);
+            center.AddShipment(international);
+
+            // Print all shipment details
+            Console.WriteLine("===== All Shipments =====");
+            center.PrintAllShipments();
+
+            // Create DeliveryReport
+            DeliveryReport report = new DeliveryReport();
+
+        
+
+            //  Print tracking status
+            Console.WriteLine("\n===== Tracking Statuses =====");
+
+            for (int i = 0; i < 3; i++)
+            {
+                report.PrintShipment((ITrackable)center[i]);
+            }
+
+            // Print insurance cost
+            Console.WriteLine("\n===== Insurance Costs =====");
+
+            for (int i = 0; i < 3; i++)
+            {
+                report.PrintInsurance((IInsurable)center[i]);
+            }
+
+            ITrackable[] trackableShipments =
+            {
+                standard,
+                express,
+                international
+            };
+
+            Console.WriteLine("\n===== ITrackable Array =====");
+
+            foreach (ITrackable shipment in trackableShipments)
+            {
+                Console.WriteLine(shipment.GetTrackingStatus());
+            }
+
+            IInsurable[] insurableShipments =
+            {
+                standard,
+                express,
+                international
+            };
+
+            Console.WriteLine("\n===== IInsurable Array =====");
+
+            foreach (IInsurable shipment in insurableShipments)
+            {
+                Console.WriteLine($"Insurance Cost: {shipment.CalculateInsurance()}");
+            }
+
+            #endregion
 
             #endregion
 
